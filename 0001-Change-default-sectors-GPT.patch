@@ -1,0 +1,38 @@
+From aeb3524a551255a63f4b9d96a47b101f56ebcc62 Mon Sep 17 00:00:00 2001
+From: MexIT <mexit.dev@gmail.com>
+Date: Sat, 6 Jan 2024 13:23:49 +0000
+Subject: [PATCH] Change default sectors GPT
+
+---
+ grub-core/boot/i386/pc/boot.S     | 2 +-
+ grub-core/boot/i386/pc/diskboot.S | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/grub-core/boot/i386/pc/boot.S b/grub-core/boot/i386/pc/boot.S
+index 2bd0b2d28..c44796db2 100644
+--- a/grub-core/boot/i386/pc/boot.S
++++ b/grub-core/boot/i386/pc/boot.S
+@@ -185,7 +185,7 @@ LOCAL(kernel_address):
+ #ifndef HYBRID_BOOT
+ 	.org GRUB_BOOT_MACHINE_KERNEL_SECTOR
+ LOCAL(kernel_sector):
+-	.long	1
++	.long	34
+ LOCAL(kernel_sector_high):
+ 	.long	0
+ #endif
+diff --git a/grub-core/boot/i386/pc/diskboot.S b/grub-core/boot/i386/pc/diskboot.S
+index c1addc0df..f04170ce0 100644
+--- a/grub-core/boot/i386/pc/diskboot.S
++++ b/grub-core/boot/i386/pc/diskboot.S
+@@ -368,7 +368,7 @@ LOCAL(firstlist):	/* this label has to be before the first list entry!!! */
+ blocklist_default_start:
+ 	/* this is the sector start parameter, in logical sectors from
+ 	   the start of the disk, sector 0 */
+-	.long 2, 0
++	.long 35, 0
+ blocklist_default_len:
+ 	/* this is the number of sectors to read.  grub-mkimage
+ 	   will fill this up */
+-- 
+2.43.0
