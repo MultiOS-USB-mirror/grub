@@ -1,0 +1,43 @@
+From 86d1b6362f71f894dc35a51f836e9b83be268522 Mon Sep 17 00:00:00 2001
+From: MexIT <mexit.dev@gmail.com>
+Date: Tue, 19 Mar 2024 16:18:33 +0000
+Subject: [PATCH] Added aliases: linuxefi and initrdefi
+
+---
+ grub-core/loader/efi/linux.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/grub-core/loader/efi/linux.c b/grub-core/loader/efi/linux.c
+index bfbd95aee..713106abf 100644
+--- a/grub-core/loader/efi/linux.c
++++ b/grub-core/loader/efi/linux.c
+@@ -575,19 +575,25 @@ fail:
+ }
+ 
+ 
+-static grub_command_t cmd_linux, cmd_initrd;
++static grub_command_t cmd_linux, cmd_linuxefi, cmd_initrd, cmd_initrdefi;
+ 
+ GRUB_MOD_INIT (linux)
+ {
+   cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0,
+ 				     N_("Load Linux."));
++  cmd_linuxefi = grub_register_command ("linuxefi", grub_cmd_linux, 0,
++				     N_("Load Linux."));
+   cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
+ 				      N_("Load initrd."));
++  cmd_initrdefi = grub_register_command ("initrdefi", grub_cmd_initrd, 0,
++				      N_("Load initrd."));
+   my_mod = mod;
+ }
+ 
+ GRUB_MOD_FINI (linux)
+ {
+   grub_unregister_command (cmd_linux);
++  grub_unregister_command (cmd_linuxefi);
+   grub_unregister_command (cmd_initrd);
++  grub_unregister_command (cmd_initrdefi);
+ }
+-- 
+2.43.0
+

@@ -34,6 +34,7 @@ git checkout ${grub_commit}
 git apply ../0001-Change-default-sectors-GPT.patch
 git apply ../0002-grub2-secureboot-chainloader.patch
 git apply ../0003-grub2-efi-chainload-harder.patch
+git apply ../0004-Added-aliases-linuxefi-and-initrdefi.patch
 
 # Fix DejaVuSans.ttf location so that grub-mkfont can create *.pf2 files for starfield theme...
 if [[ -f "/etc/os-release" ]]; then
