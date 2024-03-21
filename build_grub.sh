@@ -9,7 +9,7 @@ SB_FS_MODULES="btrfs exfat ext2 fat hfsplus iso9660 jfs ntfs part_apple part_msd
 SB_NET_MODULES="efinet http tftp"
 SB_GRUB_MODULES="all_video at_keyboard boot cat chain configfile cpuid datehook dm_nv echo efifwsetup eval font gettext gfxmenu gfxterm gfxterm_background \
 	gzio halt help jpeg keylayouts keystatus loadenv loopback linux ls lsefi lsefimmap lsefisystab lssal lvm mdraid09 mdraid09_be mdraid1x memdisk \
-	minicmd newc normal png probe raid5rec raid6rec read reboot regexp search search_fs_uuid search_fs_file search_label serial sleep \
+	minicmd multiboot2 newc normal png probe raid5rec raid6rec read reboot regexp search search_fs_uuid search_fs_file search_label serial sleep \
 	smbios squash4 test true video videoinfo usb_keyboard"
 SB_CRYPTO_MODULES="cryptodisk gcry_arcfour gcry_blowfish gcry_camellia gcry_cast5 gcry_crc gcry_des gcry_dsa gcry_idea gcry_md4 gcry_md5 \
 	gcry_rfc2268 gcry_rijndael gcry_rmd160 gcry_rsa gcry_seed gcry_serpent gcry_sha1 gcry_sha256 gcry_sha512 gcry_tiger gcry_twofish \
