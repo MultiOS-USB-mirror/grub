@@ -13,5 +13,6 @@ build_grub:
       - unicode.pf2
       - i386-pc.tar.xz
       - ReadMe.txt
+      - grubenv
   rules:
     - if: '$CI_COMMIT_TAG =~ /^v?\d+\.\d+.*$/'

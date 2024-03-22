@@ -86,6 +86,8 @@ mksquashfs memdisk memdisk.squashfs -comp xz
 	--compression="auto" \
 	--verbose \
 	$SB_MODULES &> ../logs/mkimage_x86_64-efi.log
+
+./grub-editenv ../grubenv create
 # End build for x86_64-efi
 
 # Begin build for i386-pc
