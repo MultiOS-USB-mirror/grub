@@ -7,7 +7,7 @@ build_grub:
     ./build_grub.sh
     echo -e "\nMultiOS-USB grub binary files and source code download:\n$CI_PROJECT_URL/-/releases/$CI_COMMIT_TAG" >> ReadMe.txt
   artifacts:
-    name: "grub_$CI_COMMIT_TAG"
+    name: "grub-$CI_COMMIT_TAG"
     paths:
       - "*.efi"
       - unicode.pf2
