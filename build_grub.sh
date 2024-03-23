@@ -36,6 +36,11 @@ git apply ../0002-grub2-secureboot-chainloader.patch
 git apply ../0003-grub2-efi-chainload-harder.patch
 git apply ../0004-Added-aliases-linuxefi-and-initrdefi.patch
 
+git add .
+git config user.email "gitlab" && git config user.name "gitlab"
+git commit -m "Added patches for MultiOS-USB"
+git tag grub-src
+
 # Fix DejaVuSans.ttf location so that grub-mkfont can create *.pf2 files for starfield theme...
 if [[ -f "/etc/os-release" ]]; then
 	distroname=$(grep -w ID /etc/os-release | sed 's/ID=//g' | tr -d '="')
