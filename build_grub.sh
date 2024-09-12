@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Set variables
-grub_commit="b835601c7639ed1890f2d3db91900a8506011a8e"
+grub_commit="9c34d56c2dafcd2737db0e3e49df63bce4d8b504"
 
 modules_bios="biosdisk fat normal part_gpt part_msdos"
 SB_FS_MODULES="btrfs exfat ext2 fat hfsplus iso9660 jfs ntfs part_apple part_bsd part_msdos part_gpt reiserfs udf ufs1 ufs1_be ufs2 xfs zfs zfscrypt zfsinfo zstd"
@@ -20,7 +20,7 @@ SB_MODULES="${SB_FS_MODULES} ${SB_NET_MODULES} ${SB_GRUB_MODULES} ${SB_CRYPTO_MO
 distro_id="multiosusb"
 distro_name="MultiOS-USB"
 upstream_sbat="4"
-distro_sbat="1"
+distro_sbat="2"
 pkg_name="grub"
 version="2.12"
 
