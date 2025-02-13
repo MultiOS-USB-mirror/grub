@@ -25,6 +25,7 @@ build_grub:
       - ${PACKAGE_ARCHIVE_SRC}
   rules:
     - if: '$CI_COMMIT_TAG =~ /^v?\d+\.\d+.*$/'
+    - when: manual
 
 upload_grub:
   stage: publish
