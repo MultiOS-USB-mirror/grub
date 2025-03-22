@@ -1,0 +1,13 @@
+diff --git a/grub-core/commands/wildcard.c b/grub-core/commands/wildcard.c
+index ed6586505..56b65ff35 100644
+--- a/grub-core/commands/wildcard.c
++++ b/grub-core/commands/wildcard.c
+@@ -177,7 +177,7 @@ make_regex (const char *start, const char *end, regex_t *regexp)
+   buffer[i] = '\0';
+   grub_dprintf ("expand", "Regexp is %s\n", buffer);
+ 
+-  if (regcomp (regexp, buffer, RE_SYNTAX_GNU_AWK))
++  if (regcomp (regexp, buffer, RE_SYNTAX_GNU_AWK | REG_ICASE))
+     {
+       grub_free (buffer);
+       return 1;
