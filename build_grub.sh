@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Set variables
-grub_commit="9c34d56c2dafcd2737db0e3e49df63bce4d8b504"
+grub_commit="0e367796c0f41cb77562aa30282d85d0d2b3480a"
 
 modules_bios="biosdisk fat normal part_gpt part_msdos"
 SB_FS_MODULES="btrfs exfat ext2 fat hfsplus iso9660 jfs ntfs part_apple part_bsd part_msdos part_gpt reiserfs udf ufs1 ufs1_be ufs2 xfs zfs zfscrypt zfsinfo zstd"
@@ -32,8 +32,8 @@ git clone --single-branch https://git.savannah.gnu.org/git/grub.git && cd grub
 git checkout ${grub_commit}
 
 git apply ../0001-Change-default-sectors-GPT.patch
-git apply ../0002-grub2-secureboot-chainloader.patch
-git apply ../0003-grub2-efi-chainload-harder.patch
+# git apply ../0002-grub2-secureboot-chainloader.patch
+# git apply ../0003-grub2-efi-chainload-harder.patch
 git apply ../0004-Added-aliases-linuxefi-and-initrdefi.patch
 git apply ../0005-grub-wildcard-icase.diff
 
