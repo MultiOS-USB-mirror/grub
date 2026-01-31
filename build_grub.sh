@@ -31,11 +31,14 @@ mkdir ${home_dir}/logs
 git clone --single-branch https://git.savannah.gnu.org/git/grub.git && cd grub
 git checkout ${grub_commit}
 
+# configure: Check linker for --image-base support
+git revert --no-commit 1a5417f39a0ccefcdd5440f2a67f84d2d2e26960
+
 git apply ../0001-Change-default-sectors-GPT.patch
 # git apply ../0002-grub2-secureboot-chainloader.patch
 # git apply ../0003-grub2-efi-chainload-harder.patch
-# git apply ../0004-Added-aliases-linuxefi-and-initrdefi.patch
-# git apply ../0005-grub-wildcard-icase.diff
+git apply ../0004-Added-aliases-linuxefi-and-initrdefi.patch
+git apply ../0005-grub-wildcard-icase.diff
 
 git add .
 git config user.email "gitlab" && git config user.name "gitlab"
