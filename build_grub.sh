@@ -31,8 +31,10 @@ mkdir ${home_dir}/logs
 git clone --single-branch https://git.savannah.gnu.org/git/grub.git && cd grub
 git checkout ${grub_commit}
 
-# configure: Check linker for --image-base support
-# git revert --no-commit 1a5417f39a0ccefcdd5440f2a67f84d2d2e26960
+# Revert: configure: Check linker for --image-base support
+git revert --mainline 1 --no-commit 1a5417f39a0ccefcdd5440f2a67f84d2d2e26960
+# Revert: configure: Print a more helpful error if autoconf-archive is not installed
+git revert --mainline 1 --no-commit ac042f3f58d33ce9cd5ff61750f06da1a1d7b0eb
 
 git apply ../0001-Change-default-sectors-GPT.patch
 # git apply ../0002-grub2-secureboot-chainloader.patch
