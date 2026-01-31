@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Set variables
-grub_commit="29f3131a3632c70129a29d924fcb8ac98f08ee2b"
+grub_commit="d38d6a1a9b79427848976f53d474392cd29c2a71"
 
 modules_bios="biosdisk fat normal part_gpt part_msdos"
 SB_FS_MODULES="btrfs exfat ext2 fat hfsplus iso9660 jfs ntfs part_apple part_bsd part_msdos part_gpt reiserfs udf ufs1 ufs1_be ufs2 xfs zfs zfscrypt zfsinfo zstd"
