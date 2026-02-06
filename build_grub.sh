@@ -41,6 +41,8 @@ git apply ../0002-grub2-secureboot-chainloader.patch
 git apply ../0003-grub2-efi-chainload-harder.patch
 git apply ../0004-Added-aliases-linuxefi-and-initrdefi.patch
 git apply ../0005-grub-wildcard-icase.diff
+git apply ../0006-efi-chainloader-fallback-to-direct-image-execution.patch
+git apply ../0007-efi-chainloader-fix-missing-file_path-in-loaded_imag.patch
 
 git add .
 git config user.email "gitlab" && git config user.name "gitlab"
