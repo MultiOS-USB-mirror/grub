@@ -37,14 +37,11 @@ git revert --mainline 1 --no-commit 1a5417f39a0ccefcdd5440f2a67f84d2d2e26960
 git revert --mainline 1 --no-commit ac042f3f58d33ce9cd5ff61750f06da1a1d7b0eb
 
 git apply ../0001-Change-default-sectors-GPT.patch
-git apply ../0002-grub2-secureboot-chainloader.patch
-git apply ../0003-grub2-efi-chainload-harder.patch
-git apply ../0004-Added-aliases-linuxefi-and-initrdefi.patch
-git apply ../0005-grub-wildcard-icase.diff
-git apply ../0006-efi-chainloader-fallback-to-direct-image-execution.patch
-git apply ../0007-efi-chainloader-fix-missing-file_path-in-loaded_imag.patch
+git apply ../0002-efi-peimage.patch
+git apply ../0003-Added-aliases-linuxefi-and-initrdefi.patch
+git apply ../0004-grub-wildcard-icase.diff
 
-git add .
+git add -A
 git config user.email "gitlab" && git config user.name "gitlab"
 git commit -m "Added patches for MultiOS-USB"
 git tag grub-src
