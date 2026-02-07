@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Set variables
-grub_commit="9c34d56c2dafcd2737db0e3e49df63bce4d8b504"
+grub_commit="d38d6a1a9b79427848976f53d474392cd29c2a71"
 
 modules_bios="biosdisk fat normal part_gpt part_msdos"
 SB_FS_MODULES="btrfs exfat ext2 fat hfsplus iso9660 jfs ntfs part_apple part_bsd part_msdos part_gpt reiserfs udf ufs1 ufs1_be ufs2 xfs zfs zfscrypt zfsinfo zstd"
@@ -19,10 +19,10 @@ SB_MODULES="${SB_FS_MODULES} ${SB_NET_MODULES} ${SB_GRUB_MODULES} ${SB_CRYPTO_MO
 # sbat data
 distro_id="multiosusb"
 distro_name="MultiOS-USB"
-upstream_sbat="4"
-distro_sbat="2"
+upstream_sbat="5"
+distro_sbat="3"
 pkg_name="grub"
-version="2.12"
+version="2.14"
 
 home_dir=$(pwd)
 mkdir ${home_dir}/logs
@@ -31,13 +31,20 @@ mkdir ${home_dir}/logs
 git clone --single-branch https://git.savannah.gnu.org/git/grub.git && cd grub
 git checkout ${grub_commit}
 
+# Revert: configure: Check linker for --image-base support
+git revert --mainline 1 --no-commit 1a5417f39a0ccefcdd5440f2a67f84d2d2e26960
+# Revert: configure: Print a more helpful error if autoconf-archive is not installed
+git revert --mainline 1 --no-commit ac042f3f58d33ce9cd5ff61750f06da1a1d7b0eb
+
 git apply ../0001-Change-default-sectors-GPT.patch
 git apply ../0002-grub2-secureboot-chainloader.patch
 git apply ../0003-grub2-efi-chainload-harder.patch
 git apply ../0004-Added-aliases-linuxefi-and-initrdefi.patch
 git apply ../0005-grub-wildcard-icase.diff
+git apply ../0006-efi-chainloader-fallback-to-direct-image-execution.patch
+git apply ../0007-efi-chainloader-fix-missing-file_path-in-loaded_imag.patch
 
-git add .
+git add -A
 git config user.email "gitlab" && git config user.name "gitlab"
 git commit -m "Added patches for MultiOS-USB"
 git tag grub-src
