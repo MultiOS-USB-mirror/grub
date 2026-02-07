@@ -20,7 +20,7 @@ SB_MODULES="${SB_FS_MODULES} ${SB_NET_MODULES} ${SB_GRUB_MODULES} ${SB_CRYPTO_MO
 distro_id="multiosusb"
 distro_name="MultiOS-USB"
 upstream_sbat="5"
-distro_sbat="4"
+distro_sbat="3"
 pkg_name="grub"
 version="2.14"
 
