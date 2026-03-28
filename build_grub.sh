@@ -28,7 +28,7 @@ home_dir=$(pwd)
 mkdir ${home_dir}/logs
 
 # Download grub2 source
-git clone --single-branch https://git.savannah.gnu.org/git/grub.git && cd grub
+git clone --single-branch https://gitlab.freedesktop.org/gnu-grub/grub.git && cd grub
 git checkout ${grub_commit}
 
 # Revert: configure: Check linker for --image-base support
