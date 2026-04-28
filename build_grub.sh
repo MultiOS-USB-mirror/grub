@@ -28,7 +28,7 @@ home_dir=$(pwd)
 mkdir ${home_dir}/logs
 
 # Download grub2 source
-git clone --single-branch https://git.savannah.gnu.org/git/grub.git && cd grub
+git clone --single-branch https://gitlab.freedesktop.org/gnu-grub/grub.git && cd grub
 git checkout ${grub_commit}
 
 git apply ../0001-Change-default-sectors-GPT.patch
@@ -130,7 +130,7 @@ cd ${home_dir}
 # Write ReadMe.txt
 cat > ReadMe.txt << EOF
 Grub base source code:
-https://git.savannah.gnu.org/cgit/grub.git/tree/?id=${grub_commit}
+https://gitlab.freedesktop.org/gnu-grub/grub/-/tree/${grub_commit}
 EOF
     
 # Clean unneeded files
