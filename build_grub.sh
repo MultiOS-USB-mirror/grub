@@ -129,7 +129,7 @@ cd ${home_dir}
 # Write ReadMe.txt
 cat > ReadMe.txt << EOF
 Grub base source code:
-https://git.savannah.gnu.org/cgit/grub.git/tree/?id=${grub_commit}
+https://gitlab.freedesktop.org/gnu-grub/grub/-/tree/${grub_commit}
 EOF
     
 # Clean unneeded files
