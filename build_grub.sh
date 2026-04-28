@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Set variables
-grub_commit="d38d6a1a9b79427848976f53d474392cd29c2a71"
+grub_commit="5ef6337a290d02386157fa23dffeccbc13c6ae7d"
 
 modules_bios="biosdisk fat normal part_gpt part_msdos"
 SB_FS_MODULES="btrfs exfat ext2 fat hfsplus iso9660 jfs ntfs part_apple part_bsd part_msdos part_gpt reiserfs udf ufs1 ufs1_be ufs2 xfs zfs zfscrypt zfsinfo zstd"
@@ -30,11 +30,6 @@ mkdir ${home_dir}/logs
 # Download grub2 source
 git clone --single-branch https://gitlab.freedesktop.org/gnu-grub/grub.git && cd grub
 git checkout ${grub_commit}
-
-# Revert: configure: Check linker for --image-base support
-git revert --mainline 1 --no-commit 1a5417f39a0ccefcdd5440f2a67f84d2d2e26960
-# Revert: configure: Print a more helpful error if autoconf-archive is not installed
-git revert --mainline 1 --no-commit ac042f3f58d33ce9cd5ff61750f06da1a1d7b0eb
 
 git apply ../0001-Change-default-sectors-GPT.patch
 git apply ../0002-efi-peimage.patch
