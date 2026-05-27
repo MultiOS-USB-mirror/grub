@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Set variables
-grub_commit="9c34d56c2dafcd2737db0e3e49df63bce4d8b504"
+grub_commit="2d9f8846b3e42165ad5f81ee5e0ab9ee954c2e1b"
 
 modules_bios="biosdisk fat normal part_gpt part_msdos"
 SB_FS_MODULES="btrfs exfat ext2 fat hfsplus iso9660 jfs ntfs part_apple part_bsd part_msdos part_gpt reiserfs udf ufs1 ufs1_be ufs2 xfs zfs zfscrypt zfsinfo zstd"
@@ -19,10 +19,10 @@ SB_MODULES="${SB_FS_MODULES} ${SB_NET_MODULES} ${SB_GRUB_MODULES} ${SB_CRYPTO_MO
 # sbat data
 distro_id="multiosusb"
 distro_name="MultiOS-USB"
-upstream_sbat="4"
-distro_sbat="2"
+upstream_sbat="5"
+distro_sbat="1"
 pkg_name="grub"
-version="2.12"
+version="2.14"
 
 home_dir=$(pwd)
 mkdir ${home_dir}/logs
@@ -36,8 +36,10 @@ git apply ../0002-grub2-secureboot-chainloader.patch
 git apply ../0003-grub2-efi-chainload-harder.patch
 git apply ../0004-Added-aliases-linuxefi-and-initrdefi.patch
 git apply ../0005-grub-wildcard-icase.diff
+git apply ../0006-efi-chainloader-fallback-to-direct-image-execution.patch
+git apply ../0007-efi-chainloader-fix-missing-file_path-in-loaded_imag.patch
 
-git add .
+git add -A
 git config user.email "gitlab" && git config user.name "gitlab"
 git commit -m "Added patches for MultiOS-USB"
 git tag grub-src
