@@ -119,7 +119,7 @@ cp unicode.pf2 ../
 
 ./grub-mkimage \
 	--format="i386-pc" \
-	--prefix="(,gpt1)/grub" \
+	--prefix="(,1)/grub" \
 	--directory="grub-core" \
 	--output="../PKG_i386-pc/lib/grub/i386-pc/core.img" \
 	--compression="auto" \
